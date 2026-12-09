@@ -59,13 +59,17 @@ $( ====================================================================== $)
 $( Axiom 1: Initial Emptiness - Omega_0 := emptyset $)
 ax-om1 $a |- rfOmega = (/) $.
 
-$( Axiom 2: First Structure - Omega_1 := { emptyset } $)
+$( Axiom 2: First Structure - Omega_1 := { emptyset }
+   Contained: with ~ ax-om1 and set.mm ~ noel this proves every wff (~ om-explode-12).
+   (New usage is discouraged.) $)
 ax-om2 $a |- E. x x e. rfOmega $.
 
 $( Axiom 3: Recursive Encapsulation $)
 ax-om3 $a |- ( A C_ rfOmega -> A C_ rfOmega ) $.
 
-$( Axiom 4: Fractal Nature - T(Omega) = lambda T(Omega') $)
+$( Axiom 4: Fractal Nature - T(Omega) = lambda T(Omega')
+   Contained: with set.mm ~ eqid this proves every wff (~ om-explode-4).
+   (New usage is discouraged.) $)
 ax-om4 $a |- ( rftheta = rftheta -> ph ) $.
 
 $( Axiom 5: Hierarchical Structuring - Omega = Union Omega_i $)
@@ -150,7 +154,9 @@ ax-om25 $a |- ( ph -> ( ps -> ph ) ) $.
 $( Axiom 26: General Dynamical System - Picard-Lindelof $)
 ax-om26 $a |- ( ( ph -> ( ps -> ch ) ) -> ( ( ph -> ps ) -> ( ph -> ch ) ) ) $.
 
-$( Axiom 27: Recursive Structure - Fixed Point $)
+$( Axiom 27: Recursive Structure - Fixed Point
+   Contained: with set.mm ~ id this proves every wff (~ om-explode-27).
+   (New usage is discouraged.) $)
 ax-om27 $a |- ( ( ph -> ph ) -> ph ) $.
 
 $( Axiom 28: Probabilistic Convergence - Disjunction Commutativity $)
@@ -171,7 +177,10 @@ ax-om32 $a |- ( A. x ( ph -> ps ) -> ( A. x ph -> A. x ps ) ) $.
 $( Axiom 33: Feedback Loop - Universal Instantiation $)
 ax-om33 $a |- ( A. x ph -> ph ) $.
 
-$( Axiom 34: Non-Equilibrium Dynamics - Universal Generalization $)
+$( Axiom 34: Non-Equilibrium Dynamics - Universal Generalization
+   Contained: x has no distinct-variable condition on ph, so with set.mm
+   ~ dtru this proves every wff (~ om-explode-34).
+   (New usage is discouraged.) $)
 ax-om34 $a |- ( ph -> A. x ph ) $.
 
 $( Axiom 35: Causality and Correlation - Syllogism $)
@@ -199,8 +208,60 @@ $( ====================================================================== $)
 $( Theorem: Canonical configurations minimize loss $)
 thm-om-canonical $a |- ( rfLoss = rftheta -> rfGood = rftheta ) $.
 
-$( Theorem: Self-dual elements are canonical $)
+$( Theorem: Self-dual elements are canonical
+   Contained: with set.mm ~ biid this proves every wff (~ om-explode-sd).
+   (New usage is discouraged.) $)
 thm-om-selfdual $a |- ( ( ph <-> ph ) -> ph ) $.
 
 $( Theorem: Information conservation under transformation $)
 thm-om-info $a |- ( ( ph <-> ps ) -> ( ps <-> ph ) ) $.
+
+$( ====================================================================== $)
+$( CONTAINED DIVERGENCES                                                  $)
+$( ====================================================================== $)
+
+$( These proofs record where the encoding proves every wff.  Each is tagged
+   so that a proof which reaches one bottoms out at a discouraged form;
+   check-discouraged.py fails the pipeline if any untagged statement
+   depends on a tagged one.  The informal axioms are not refuted here,
+   only these encodings of them. $)
+
+$( ~ ax-om4 applied to set.mm ~ eqid proves any wff.
+   (New usage is discouraged.) $)
+om-explode-4 $p |- ph $=
+  crftheta crftheta wceq wph crftheta eqid wph ax-om4 ax-mp $.
+
+$( ~ ax-om27 applied to set.mm ~ id proves any wff.
+   (New usage is discouraged.) $)
+om-explode-27 $p |- ph $= wph wph wi wph wph id wph ax-om27 ax-mp $.
+
+$( ~ thm-om-selfdual applied to set.mm ~ biid proves any wff.
+   (New usage is discouraged.) $)
+om-explode-sd $p |- ph $= wph wph wb wph wph biid wph thm-om-selfdual ax-mp $.
+
+$( ~ ax-om1 says rfOmega is empty, ~ ax-om2 says it has a member; set.mm's
+   ~ n0 makes that a contradiction, which proves any wff.
+   (New usage is discouraged.) $)
+om-explode-12 $p |- ph $=
+  crfOmega c0 wceq wph ax-om1
+  crfOmega c0 wne crfOmega c0 wceq wn
+  crfOmega c0 wne vx cv crfOmega wcel vx wex vx ax-om2 vx crfOmega n0 mpbir
+  crfOmega c0 df-ne mpbi
+  pm2.24ii $.
+
+${
+  $d x y $.
+  $( ~ ax-om34 without a distinct-variable condition gives
+     ( x = y -> A. x x = y ); set.mm ~ dtru and ~ ax6ev then prove any wff.
+     (New usage is discouraged.) $)
+  om-explode-34 $p |- ph $=
+    vx cv vy cv wceq vx wex wph
+    vx vy ax6ev
+    vx cv vy cv wceq wn vx wal vx cv vy cv wceq vx wex wn
+      vx cv vy cv wceq wn vx
+        vx cv vy cv wceq vx cv vy cv wceq vx wal vx vy dtru
+        vx cv vy cv wceq vx ax-om34 mto
+      ax-gen
+      vx cv vy cv wceq vx alnex mpbi
+    pm2.24ii $.
+$}

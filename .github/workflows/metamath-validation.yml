@@ -6,12 +6,14 @@ on:
     paths:
       - '**/*.mm'
       - 'validate-metamath.sh'
+      - 'check-discouraged.py'
       - '.github/workflows/metamath-validation.yml'
   pull_request:
     branches: [ main, master ]
     paths:
       - '**/*.mm'
       - 'validate-metamath.sh'
+      - 'check-discouraged.py'
       - '.github/workflows/metamath-validation.yml'
   workflow_dispatch:
 
@@ -32,6 +34,31 @@ jobs:
       run: |
         chmod +x ./validate-metamath.sh
         ./validate-metamath.sh
+
+    - name: Verify files that include set.mm (pinned to the mathbox's commit)
+      env:
+        SETMM_COMMIT: ddbc7eeed4ea0255d2ea96df429465f914fc5636
+        SETMM_SHA256: 5d6afcc5d4b2f0b8bd3f6d8fcf3898c158ee22561bf5e5c1cd82db626994ec5f
+      run: |
+        work=$(mktemp -d)
+        curl -fsSL -o "$work/set.mm" "https://raw.githubusercontent.com/metamath/set.mm/$SETMM_COMMIT/set.mm"
+        echo "$SETMM_SHA256  $work/set.mm" | sha256sum -c -
+        status=0
+        for f in "Principia Reflectologia"/*.mm; do
+          grep -q '\$\[ set.mm \$\]' "$f" || continue
+          cp "$f" "$work/"
+          name=$(basename "$f")
+          out=$(cd "$work" && "$GITHUB_WORKSPACE/.metamath/metamath" "read \"$name\"" 'verify proof *' exit 2>&1)
+          if echo "$out" | grep -q '?Error' || ! echo "$out" | grep -q 'All proofs in the database were verified'; then
+            echo "FAILED: $f"; echo "$out" | grep -A8 '?Error'; status=1
+          else
+            echo "PASSED: $f"
+          fi
+        done
+        exit $status
+
+    - name: Check that discouraged forms stay contained
+      run: python3 -I check-discouraged.py "Principia Reflectologia"/*.mm
     
     - name: Upload validation results
       if: always()
