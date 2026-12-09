@@ -210,7 +210,9 @@ ax-rf25 $a |- ( ph -> ( ps -> ph ) ) $.
 $( Axiom 26: General Dynamical System (Distribution) $)
 ax-rf26 $a |- ( ( ph -> ( ps -> ch ) ) -> ( ( ph -> ps ) -> ( ph -> ch ) ) ) $.
 
-$( Axiom 27: Recursive Structure $)
+$( Axiom 27: Recursive Structure
+   Contained: with ~ ax-rf29 and ~ ax-mp this proves every wff (~ rf-explode-27).
+   (New usage is discouraged.) $)
 ax-rf27 $a |- ( ( ph -> ph ) -> ph ) $.
 
 $( Axiom 28: Probabilistic Convergence $)
@@ -700,3 +702,17 @@ thm-groth-hierarchy $a |- A. x E. y ( x e. y /\ A. z ( z e. y -> z C_ y ) ) $.
 $( ====================================================================== $)
 $( END OF rzfc.mm                                                        $)
 $( ====================================================================== $)
+
+$( ====================================================================== $)
+$( CONTAINED DIVERGENCES                                                  $)
+$( ====================================================================== $)
+
+$( These proofs record where the encoding proves every wff.  Each is tagged
+   so that a proof which reaches one bottoms out at a discouraged form;
+   check-discouraged.py fails the pipeline if any untagged statement
+   depends on a tagged one.  The informal axioms are not refuted here,
+   only these encodings of them. $)
+
+$( ~ ax-rf27 applied to ~ ax-rf29 proves any wff.
+   (New usage is discouraged.) $)
+rf-explode-27 $p |- ph $= wph wph wi wph wph ax-rf29 wph ax-rf27 ax-mp $.

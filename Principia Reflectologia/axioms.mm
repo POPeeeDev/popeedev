@@ -197,7 +197,9 @@ ax-rf25 $a |- ( ph -> ( ps -> ph ) ) $.
 $( Axiom 26: General Dynamical System - Picard-Lindelof $)
 ax-rf26 $a |- ( ( ph -> ( ps -> ch ) ) -> ( ( ph -> ps ) -> ( ph -> ch ) ) ) $.
 
-$( Axiom 27: Recursive Structure - period-doubling $)
+$( Axiom 27: Recursive Structure - period-doubling
+   Contained: with ~ ax-rf29 and ~ ax-mp this proves every wff (~ rf-explode-27).
+   (New usage is discouraged.) $)
 ax-rf27 $a |- ( ( ph -> ph ) -> ph ) $.
 
 $( Axiom 28: Probabilistic Convergence - ergodic measure $)
@@ -261,7 +263,9 @@ $( ====================================================================== $)
 $( Theorem: Canonical configurations minimize loss $)
 thm-canonical $a |- ( Loss = theta -> Good = theta ) $.
 
-$( Theorem: Self-dual elements are canonical $)
+$( Theorem: Self-dual elements are canonical
+   Contained: with ~ ax-rf40 and ~ ax-mp this proves every wff (~ rf-explode-sd).
+   (New usage is discouraged.) $)
 thm-selfdual $a |- ( ( ph <-> ph ) -> ph ) $.
 
 $( Theorem: Information conservation under transformation $)
@@ -275,3 +279,21 @@ $( 3. State theorem as $p with proof: label $p |- stmt $= proof $.       $)
 $( Example (requires symbol declarations above):                          $)
 $( thm-schrodinger $p |- ( ph -> ph ) $= wph ax-rf29 $.                  $)
 $( ====================================================================== $)
+
+$( ====================================================================== $)
+$( CONTAINED DIVERGENCES                                                  $)
+$( ====================================================================== $)
+
+$( These proofs record where the encoding proves every wff.  Each is tagged
+   so that a proof which reaches one bottoms out at a discouraged form;
+   check-discouraged.py fails the pipeline if any untagged statement
+   depends on a tagged one.  The informal axioms are not refuted here,
+   only these encodings of them. $)
+
+$( ~ ax-rf27 applied to ~ ax-rf29 proves any wff.
+   (New usage is discouraged.) $)
+rf-explode-27 $p |- ph $= wph wph wi wph wph ax-rf29 wph ax-rf27 ax-mp $.
+
+$( ~ thm-selfdual applied to ~ ax-rf40 proves any wff.
+   (New usage is discouraged.) $)
+rf-explode-sd $p |- ph $= wph wph wb wph wph ax-rf40 wph thm-selfdual ax-mp $.
