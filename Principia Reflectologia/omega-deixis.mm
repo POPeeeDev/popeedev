@@ -59,8 +59,11 @@ $( Axiom 4 at the center (omega.mm ~ ax-om4 ). $)
 ax-dx4 $a |- ( rfI rfsays ( rftheta = rftheta -> ph ) ) $.
 $( Axiom 27 at the center (omega.mm ~ ax-om27 ). $)
 ax-dx27 $a |- ( rfI rfsays ( ( ph -> ph ) -> ph ) ) $.
-$( Axiom 34 at the center (omega.mm ~ ax-om34 ). $)
-ax-dx34 $a |- ( rfI rfsays ( ph -> A. x ph ) ) $.
+${
+  $d x ph $.
+  $( Axiom 34 at the center (omega.mm ~ ax-om34 ). $)
+  ax-dx34 $a |- ( rfI rfsays ( ph -> A. x ph ) ) $.
+$}
 $( Self-duality at the center (omega.mm ~ thm-om-selfdual ). $)
 ax-dxsd $a |- ( rfI rfsays ( ( ph <-> ph ) -> ph ) ) $.
 

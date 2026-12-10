@@ -220,8 +220,11 @@ ax-rf32 $a |- ( A. x ( ph -> ps ) -> ( A. x ph -> A. x ps ) ) $.
 $( Axiom 33: Feedback Loop - Sharkovsky theorem $)
 ax-rf33 $a |- ( A. x ph -> ph ) $.
 
-$( Axiom 34: Non-Equilibrium Dynamics - bifurcation $)
-ax-rf34 $a |- ( ph -> A. x ph ) $.
+${
+  $d x ph $.
+  $( Axiom 34: Non-Equilibrium Dynamics - bifurcation $)
+  ax-rf34 $a |- ( ph -> A. x ph ) $.
+$}
 
 $( Axiom 35: Causality and Correlation $)
 ax-rf35 $a |- ( ( ph -> ps ) -> ( ( ch -> ph ) -> ( ch -> ps ) ) ) $.
