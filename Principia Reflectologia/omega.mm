@@ -177,11 +177,12 @@ ax-om32 $a |- ( A. x ( ph -> ps ) -> ( A. x ph -> A. x ps ) ) $.
 $( Axiom 33: Feedback Loop - Universal Instantiation $)
 ax-om33 $a |- ( A. x ph -> ph ) $.
 
-$( Axiom 34: Non-Equilibrium Dynamics - Universal Generalization
-   Contained: x has no distinct-variable condition on ph, so with set.mm
-   ~ dtru this proves every wff (~ om-explode-34).
-   (New usage is discouraged.) $)
-ax-om34 $a |- ( ph -> A. x ph ) $.
+${
+  $d x ph $.
+  $( Axiom 34: Non-Equilibrium Dynamics - Universal Generalization
+     x must not occur in ph; with that condition this is set.mm's ~ ax-5 . $)
+  ax-om34 $a |- ( ph -> A. x ph ) $.
+$}
 
 $( Axiom 35: Causality and Correlation - Syllogism $)
 ax-om35 $a |- ( ( ph -> ps ) -> ( ( ch -> ph ) -> ( ch -> ps ) ) ) $.
@@ -248,20 +249,3 @@ om-explode-12 $p |- ph $=
   crfOmega c0 wne vx cv crfOmega wcel vx wex vx ax-om2 vx crfOmega n0 mpbir
   crfOmega c0 df-ne mpbi
   pm2.24ii $.
-
-${
-  $d x y $.
-  $( ~ ax-om34 without a distinct-variable condition gives
-     ( x = y -> A. x x = y ); set.mm ~ dtru and ~ ax6ev then prove any wff.
-     (New usage is discouraged.) $)
-  om-explode-34 $p |- ph $=
-    vx cv vy cv wceq vx wex wph
-    vx vy ax6ev
-    vx cv vy cv wceq wn vx wal vx cv vy cv wceq vx wex wn
-      vx cv vy cv wceq wn vx
-        vx cv vy cv wceq vx cv vy cv wceq vx wal vx vy dtru
-        vx cv vy cv wceq vx ax-om34 mto
-      ax-gen
-      vx cv vy cv wceq vx alnex mpbi
-    pm2.24ii $.
-$}
