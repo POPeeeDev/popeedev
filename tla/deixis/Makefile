@@ -1,6 +1,9 @@
-# TLC runs.  TLA_TOOLS points at tla2tools.jar; override it if yours is elsewhere.
+# TLC runs.  Override JAVA or TLA_TOOLS if java is not on PATH or the jar is
+# somewhere else (on AL's Mac java is not on PATH; Temurin is under
+# /Library/Java/JavaVirtualMachines and the VS Code TLA+ extension ships the jar).
+JAVA ?= $(firstword $(shell command -v java) $(wildcard /Library/Java/JavaVirtualMachines/*/Contents/Home/bin/java) java)
 TLA_TOOLS ?= $(firstword $(wildcard $(HOME)/tla2tools.jar /usr/local/lib/tla2tools.jar /opt/homebrew/opt/tla+/libexec/tla2tools.jar ./tla2tools.jar))
-TLC = java -XX:+UseParallelGC -cp "$(TLA_TOOLS)" tlc2.TLC -nowarning
+TLC = "$(JAVA)" -XX:+UseParallelGC -cp "$(TLA_TOOLS)" tlc2.TLC -nowarning
 
 .PHONY: check witness exfalso all
 all: check witness exfalso

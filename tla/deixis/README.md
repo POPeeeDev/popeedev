@@ -1,4 +1,10 @@
-# H_{k+1} = H_k ∪ { K(ω_{k+1}) } in TLA+
+# H_{k+1} = H_k ∪ { K(ω_{k+1}) }, with K as the deixis "says" operator
+
+> This is the second of two readings of the same relation. The primary one,
+> where K is the canonicalizer of `canonicalizer.mm` and K(ω) is the
+> representative of ω's orbit, is in `../history-closure/`. This one reads
+> K(ω) as the claim an observation makes at its center, which is what carries
+> the paraconsistency checks below.
 
 A machine-checked statement of the history relation, with stuttering
 invariance as a refinement, checked with TLC.
