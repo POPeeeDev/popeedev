@@ -1,6 +1,7 @@
 # TLC runs.  Override JAVA or TLA_TOOLS if java is not on PATH or the jar is
-# somewhere else (on AL's Mac java is not on PATH; Temurin is under
-# /Library/Java/JavaVirtualMachines and the VS Code TLA+ extension ships the jar).
+# somewhere else.  The JDK fallback is there because a non-login shell, or a
+# sandboxed one, can get macOS's /usr/bin/java stub, which answers "Unable to
+# locate a Java Runtime" even where the user's own terminal finds a JDK.
 JAVA ?= $(firstword $(shell command -v java) $(wildcard /Library/Java/JavaVirtualMachines/*/Contents/Home/bin/java) java)
 TLA_TOOLS ?= $(firstword $(wildcard $(HOME)/tla2tools.jar /usr/local/lib/tla2tools.jar /opt/homebrew/opt/tla+/libexec/tla2tools.jar ./tla2tools.jar))
 TLC = "$(JAVA)" -XX:+UseParallelGC -cp "$(TLA_TOOLS)" tlc2.TLC -nowarning
