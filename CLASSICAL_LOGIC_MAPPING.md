@@ -479,10 +479,10 @@ Let's check each ZFC axiom:
 **Reality**: 
 - Only 1-2 ZFC axioms are actually proven
 - The remaining 8-9 axioms are **declared** as axioms, not derived as theorems
-- The file establishes that ZFC and Reflectology are **compatible** (no contradictions), but does not prove derivability
+- The file does **not** establish that ZFC and Reflectology are compatible. The encodings are contradictory: `ax-rf27`/`ax-om27` prove every statement (`rf-explode-27`, `om-explode-27`), so nothing here shows compatibility. It also does not prove derivability
 
 **Correct Statement**: 
-> "The file `rzfc.mm` demonstrates that the ZFC axioms are **compatible** with the Reflectology axioms. It includes formal statements of all 10 ZFC axioms in Metamath syntax and proves **2 out of 10** from Reflectology principles (Empty Set and a simplified version of Foundation). The remaining axioms are declared for use in future work."
+> "The file `rzfc.mm` states all 10 ZFC axioms in Metamath syntax as `$a` (assumed, not proved). `rzfc-empty` restates `ax-rf1`, and `rzfc-found` proves the propositional law `ax-1` under a Foundation comment; neither derives a ZFC axiom. The Reflectology encodings in the same file are contradictory (`rf-explode-27`). See `omega40.mm` for the 40 PDF formulas stated in set.mm with no new axioms."
 
 #### 4.4.2 Overclaim #2: Specific Axiom Mappings
 
@@ -567,13 +567,13 @@ grothprim $a |- E. y ( x e. y /\ ... ) $.
 #### 4.5.2 What the Repository Actually Demonstrates
 
 **Accomplishments**:
-1. ✅ **Complete formalization** of 40 Reflectology axioms in Metamath
+1. ⚠️ **Formalization** of the 40 axioms: the encodings in `axioms.mm`, `rzfc.mm` and `omega.mm` do not state the PDF formulas; `omega40.mm` does (13 proved, 13 defined, 14 open)
 2. ✅ **Classical logic foundation** established (excluded middle, DNE, etc.)
 3. ✅ **First-order logic** with quantifiers formalized
 4. ✅ **ZFC axioms formally stated** in Metamath syntax
-5. ✅ **Compatibility** between Reflectology and ZFC demonstrated (no contradictions)
+5. ❌ **Compatibility** between Reflectology and ZFC is NOT demonstrated: the old encodings are contradictory: `ax-rf27`/`ax-om27` prove every statement (`rf-explode-27`, `om-explode-27`), so nothing here shows compatibility. (`omega40.mm` adds only definitions to set.mm, so it is as consistent as set.mm.)
 6. ✅ **Plausible derivation strategies** outlined for all ZFC axioms
-7. ✅ **Initial proofs** for 2 ZFC axioms (Empty Set, simplified Foundation)
+7. ❌ **No proofs** of ZFC axioms: `rzfc-empty` restates `ax-rf1` and `rzfc-found` proves `ax-1`; no ZFC axiom is derived
 8. ✅ **Validation infrastructure** fully operational
 9. ✅ **Documentation** comprehensive and well-organized
 
@@ -632,8 +632,8 @@ axioms and the 10 axioms of Zermelo-Fraenkel set theory with Choice:
 **Current Achievement**: The file provides:
 - ✅ Formal statements of all 10 ZFC axioms in Metamath syntax
 - ✅ Detailed informal derivation strategies for each axiom
-- ✅ Formal proofs for 2 axioms (Empty Set and a simplified Foundation)
-- ✅ Verification that Reflectology and ZFC are mutually compatible
+- ❌ No proofs of ZFC axioms: `rzfc-empty` restates `ax-rf1` and `rzfc-found` proves `ax-1`; no ZFC axiom is derived
+- ❌ No verification of compatibility: the encodings are contradictory: `ax-rf27`/`ax-om27` prove every statement (`rf-explode-27`, `om-explode-27`), so nothing here shows compatibility
 - 📋 Roadmap for completing formal derivations of remaining 8 axioms
 
 **Interpretation**: Reflectology axioms are designed to subsume ZFC, but 
@@ -683,8 +683,8 @@ formal proofs of derivability remain as future work for most axioms.
 +**Current Achievement**: The file provides:
 +- ✅ Formal statements of all 10 ZFC axioms in Metamath syntax
 +- ✅ Detailed informal derivation strategies for each axiom
-+- ✅ Formal proofs for 2 axioms (Empty Set and a simplified Foundation)
-+- ✅ Verification that Reflectology and ZFC are mutually compatible
++- ❌ No proofs of ZFC axioms: `rzfc-empty` restates `ax-rf1` and `rzfc-found` proves `ax-1`; no ZFC axiom is derived
++- ❌ No verification of compatibility: the encodings are contradictory: `ax-rf27`/`ax-om27` prove every statement (`rf-explode-27`, `om-explode-27`), so nothing here shows compatibility
 +- 📋 Roadmap for completing formal derivations of remaining 8 axioms
 ```
 
