@@ -5,9 +5,11 @@ This repository contains formal Metamath proofs for the Reflectology axiom syste
 ## Repository Structure
 
 ### Core Metamath Files
-- **axioms.mm** - The 40 axioms of Reflectology formally stated in Metamath
-- **rzfc.mm** - Proofs showing that ZFC set theory can be derived from Reflectology axioms
-- **omega.mm** - Extension of set.mm with Reflectology axioms (requires external set.mm)
+- **omega40.mm** - The 40 formulas of the Reflectology PDF stated in set.mm with no new axioms: 13 proved, 13 given exact definitions, 14 open (the file header lists which)
+- **axioms.mm** - Earlier standalone encoding of the 40 axioms as `$a`; contradictory (`rf-explode-27`)
+- **rzfc.mm** - States the 10 ZFC axioms as `$a`; derives none of them from Reflectology
+- **omega.mm** - Earlier set.mm encoding, superseded by omega40.mm; contradictory (`om-explode-*`)
+- **omega-deixis.mm**, **omega-demorgan.mm** - Readings that contain the contradictions (requires set.mm)
 
 ### Documentation
 - **[CLASSICAL_LOGIC_MAPPING.md](CLASSICAL_LOGIC_MAPPING.md)** - 📖 **NEW**: Comprehensive analysis showing how each .mm file maps to classical logic, validation roadmap, and honest assessment of proof status
@@ -24,11 +26,14 @@ All standalone Metamath files in this repository are validated against the offic
 
 ### Current Validation Results
 
-| File | Statements | Axioms | Proofs | Status |
-|------|-----------|--------|--------|--------|
-| axioms.mm | 101 | 62 | 0 | ✅ Verified |
-| rzfc.mm | 172 | 87 | 12 | ✅ Verified |
-| omega.mm | - | - | - | ⚠️ Requires set.mm |
+| File | `$a` | `$p` | Status |
+|------|------|------|--------|
+| axioms.mm | 62 | 2 | Proofs check; both proofs derive an arbitrary wff |
+| rzfc.mm | 87 | 13 | Proofs check; ZFC axioms are assumed, not proved |
+| omega.mm | 49 | 4 | Proofs check against set.mm; superseded |
+| omega40.mm | 13 df- (+13 syntax) | 14 | Proofs and grammar check against set.mm; no new axioms |
+
+"Proofs check" means metamath-exe verified every `$p`. It says nothing about the `$a` statements, which are assumed.
 
 ## Validation Tools
 

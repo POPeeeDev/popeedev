@@ -2,7 +2,9 @@
 
 **File**: `rzfc.mm`  
 **Date**: January 6, 2026  
-**Status**: ✅ Verified by Metamath (172 labels, 0 errors)
+**Status**: metamath-exe reports 0 errors, but that only checks the `$p` proofs.
+
+> **Note (2026-12-16):** "✅ Verified" below means the statement was read without error. An `$a` is assumed, not verified, and this file's encodings are contradictory: `rf-explode-27` proves every wff. For the 40 PDF formulas stated in set.mm with no new axioms, see `omega40.mm`.
 
 ---
 

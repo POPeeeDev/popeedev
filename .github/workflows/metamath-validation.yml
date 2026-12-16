@@ -57,6 +57,29 @@ jobs:
         done
         exit $status
 
+    - name: Grammar-check files that include set.mm (metamath-knife)
+      env:
+        SETMM_COMMIT: ddbc7eeed4ea0255d2ea96df429465f914fc5636
+        SETMM_SHA256: 5d6afcc5d4b2f0b8bd3f6d8fcf3898c158ee22561bf5e5c1cd82db626994ec5f
+        KNIFE_COMMIT: 3d7d754f8cf46e1a503bcc1e8ef7e5012788d264
+      run: |
+        # metamath-exe never parses $a statements; knife parses every
+        # statement with set.mm's grammar, so a malformed axiom fails here.
+        git clone -q https://github.com/metamath/metamath-knife.git /tmp/knife
+        git -C /tmp/knife checkout -q "$KNIFE_COMMIT"
+        cargo build -q --release --manifest-path /tmp/knife/Cargo.toml
+        work=$(mktemp -d)
+        curl -fsSL -o "$work/set.mm" "https://raw.githubusercontent.com/metamath/set.mm/$SETMM_COMMIT/set.mm"
+        echo "$SETMM_SHA256  $work/set.mm" | sha256sum -c -
+        status=0
+        for f in "Principia Reflectologia"/*.mm; do
+          grep -q '\$\[ set.mm \$\]' "$f" || continue
+          cp "$f" "$work/"
+          out=$(cd "$work" && /tmp/knife/target/release/metamath-knife --verify --parse-stmt "$(basename "$f")" 2>&1)
+          if echo "$out" | tail -1 | grep -q '^0 diagnostics'; then echo "PASSED: $f"; else echo "FAILED: $f"; echo "$out"; status=1; fi
+        done
+        exit $status
+
     - name: Check that discouraged forms stay contained
       run: python3 -I check-discouraged.py "Principia Reflectologia"/*.mm
     

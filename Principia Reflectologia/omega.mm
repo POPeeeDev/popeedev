@@ -4,6 +4,13 @@ $( "In good company, I usually listen, but you know people wander around in such
 $( Based on The 40 Axioms                    $)
 $( ====================================================================== $)
 $(
+   SUPERSEDED by omega40.mm, which states the 40 PDF formulas in set.mm
+   with no new axioms.  The encodings below are kept as the record of the
+   earlier attempt: 31 of them are set.mm logic theorems under the axioms'
+   names, none states its PDF formula, ax-om8 is false, and ax-om4,
+   ax-om27 and ax-om1 with ax-om2 make every wff provable (see the
+   contained divergences at the end).  Do not build on this file.
+
    This file formalizes the 40 axioms of Reflectology as an EXTENSION
    of ZFC set theory (set.mm). The axioms emerged from relational thinking
    about statistics, evolution (Trivers), and the implicit algebra we do
@@ -85,8 +92,12 @@ ax-om6 $a |- ( ( ph <-> ps ) -> ( ph -> ps ) ) $.
 $( Axiom 7: Symmetry Reduction - Omega / G $)
 ax-om7 $a |- ( ( ph <-> ps ) -> ( ps <-> ph ) ) $.
 
-$( Axiom 8: Symmetry Breaking $)
-ax-om8 $a |- ( -. ( A = B ) -> ( A C_ B \/ B C_ A ) ) $.
+$( Axiom 8: Symmetry Breaking
+   This encoding is false in set.mm: { (/) } and { { (/) } } are distinct
+   and neither is a subset of the other.  (It also used ( A = B ) , which
+   is not a set.mm wff; fixed to -. A = B .)
+   (New usage is discouraged.) $)
+ax-om8 $a |- ( -. A = B -> ( A C_ B \/ B C_ A ) ) $.
 
 $( Axiom 9: Complexity Reduction - C(Omega) >= C(Omega') - Transitivity $)
 ax-om9 $a |- ( ( ph -> ps ) -> ( ( ps -> ch ) -> ( ph -> ch ) ) ) $.
@@ -126,8 +137,9 @@ ax-om17 $a |- ( -. -. ph -> ph ) $.
 $( Axiom 18: Nonlinear Logic Formation $)
 ax-om18 $a |- ( ( ph /\ ps ) -> ( ph \/ ps ) ) $.
 
-$( Axiom 19: Hyperreal Extension - Identity $)
-ax-om19 $a |- ( A = A ) $.
+$( Axiom 19: Hyperreal Extension - Identity
+   ( A = A ) is not a set.mm wff; fixed to A = A , which is set.mm's ~ eqid . $)
+ax-om19 $a |- A = A $.
 
 $( Axiom 20: Dimensional Consistency - Equality Transitivity $)
 ax-om20 $a |- ( ( A = B /\ B = C ) -> A = C ) $.
